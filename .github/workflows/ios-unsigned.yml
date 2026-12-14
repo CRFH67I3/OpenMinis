@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build-ios:
     name: Build Minis.app (unsigned)
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 360
 
     steps:
@@ -33,11 +33,11 @@ jobs:
           sw_vers
           ls -d /Applications/Xcode*.app
 
-      - name: Select Xcode (iOS 26.2 SDK)
+      - name: Select Xcode (iOS 27 SDK)
         run: |
-          if [ -d /Applications/Xcode_26.3.app ]; then
-            sudo xcode-select -s /Applications/Xcode_26.3.app
-          fi
+          for x in /Applications/Xcode_27.2.app /Applications/Xcode_27.1.app /Applications/Xcode_27.app; do
+            if [ -d "" ]; then sudo xcode-select -s ""; break; fi
+          done
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 
