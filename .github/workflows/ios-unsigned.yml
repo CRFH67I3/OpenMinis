@@ -10,14 +10,10 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ios-unsigned-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build-ios:
     name: Build Minis.app (unsigned)
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 360
 
     steps:
