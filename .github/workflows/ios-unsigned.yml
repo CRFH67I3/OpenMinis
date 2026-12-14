@@ -55,7 +55,13 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
-        run: brew install ninja llvm libarchive pkg-config meson
+        run: brew install ninja llvm lld libarchive pkg-config meson
+
+      - name: Put LLVM tools on PATH
+        run: |
+          echo "/opt/homebrew/opt/llvm/bin" >> "$GITHUB_PATH"
+          command -v ld.lld || ls -l /opt/homebrew/bin/ld.lld || true
+          /opt/homebrew/opt/llvm/bin/clang --version
 
       - name: Set up Go
         uses: actions/setup-go@v5
