@@ -1096,9 +1096,11 @@ struct ChatNavMenuBarItemInstaller: UIViewRepresentable {
         /// rebuilds the menu (with or without the two actions) and the bar.
         func refreshVerticalBar(from view: UIView) {
             var vertical = false
+#if MINIS_IOS27_SDK
             if #available(iOS 27.1, *) {
                 vertical = view.traitCollection.verticalBarEdge != .unspecified
             }
+#endif
             guard vertical != usesVerticalBar else { return }
             usesVerticalBar = vertical
             installGate.reset()
@@ -1320,12 +1322,14 @@ struct ChatNavMenuBarItemInstaller: UIViewRepresentable {
         view.onWindowChange = { [weak coordinator] anchor in coordinator?.attach(from: anchor) }
         // [UI-261025-01] Folding / unfolding iPhone Duo, rotating: the
         // vertical bar comes and goes, and with it Search / Share as buttons.
+#if MINIS_IOS27_SDK
         if #available(iOS 27.1, *) {
             view.registerForTraitChanges(UITraitCollection.systemTraitsAffectingVerticalBarEdge) {
                 [weak coordinator] (anchor: AnchorView, _: UITraitCollection) in
                 coordinator?.refreshVerticalBar(from: anchor)
             }
         }
+#endif
         return view
     }
 

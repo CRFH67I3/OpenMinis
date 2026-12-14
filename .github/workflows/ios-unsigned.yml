@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build-ios:
     name: Build Minis.app (unsigned)
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 360
 
     steps:
@@ -33,14 +33,15 @@ jobs:
           sw_vers
           ls -d /Applications/Xcode*.app
 
-      - name: Select Xcode (iOS 27 SDK)
+      - name: Select Xcode (iOS 26.2 SDK)
         run: |
-          for x in /Applications/Xcode_27.2.app /Applications/Xcode_27.1.app /Applications/Xcode_27.app; do
-            if [ -d "" ]; then sudo xcode-select -s ""; break; fi
-          done
+          # Sources reach iOS 27 SDK APIs behind #if MINIS_IOS27_SDK; this build
+          # leaves the condition undefined, so Xcode 26.3 compiles them out.
+          if [ -d /Applications/Xcode_26.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app
+          fi
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
-
       - name: Free disk space
         run: |
           SEL="$(xcode-select -p | sed 's#/Contents/Developer##')"
