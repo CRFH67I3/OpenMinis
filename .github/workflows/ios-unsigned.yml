@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build-ios:
     name: Build Minis.app (unsigned)
-    runs-on: macos-26-arm64
+    runs-on: macos-26
     timeout-minutes: 360
 
     steps:
