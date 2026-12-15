@@ -90,6 +90,7 @@ jobs:
 
       - name: Build Minis.app (unsigned)
         run: |
+          mkdir -p build
           set -o pipefail
           xcodebuild \
             -project src/ios/Minis.xcodeproj \
